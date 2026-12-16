@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Committee editor · Woking Speakers Club</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root {
+    --navy: #1a2744; --navy-mid: #253562; --gold: #c8913a; --gold-pale: #fdf6e7;
+    --cream: #faf8f4; --muted: #5a6480; --hint: #8a94a8; --border: rgba(26,39,68,0.14);
+    --red: #b42318; --red-bg: #fef3f2; --green: #166534; --green-bg: #dcfce7; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--cream); color: var(--navy); font-size: 16px; line-height: 1.5; }
+  header { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  header img { height: 34px; background: #fff; border-radius: 6px; padding: 3px 6px; }
+  header h1 { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; margin: 0; flex: 1; }
+  header .who { font-size: 13px; opacity: .85; }
+  header button { background: transparent; border: 1px solid rgba(255,255,255,.4); color: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
+  h2 { font-family: 'Fraunces', Georgia, serif; font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  label .opt { font-weight: 400; color: var(--hint); }
+  input, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: inherit; }
+  input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+  textarea { min-height: 80px; resize: vertical; }
+  button { font: inherit; font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; }
+  button.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+  button.primary:hover { background: #b8822f; }
+  button.danger { color: var(--red); }
+  button.small { padding: 5px 10px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  .status { font-size: 14px; }
+  .status.ok { color: var(--green); } .status.err { color: var(--red); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tabs button { border-radius: 999px; }
+  .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .meeting { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .meeting:first-child { border-top: 0; }
+  .meeting .d { flex: 1; min-width: 170px; font-weight: 600; }
+  .meeting.off .d { text-decoration: line-through; color: var(--hint); }
+  .meeting .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); }
+  .meeting.off .tag { background: var(--red-bg); color: var(--red); }
+  .meeting input { flex: 1 1 200px; padding: 6px 10px; font-size: 14px; }
+  .item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+  .item .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .item .title { font-weight: 700; }
+  .item .meta { color: var(--muted); font-size: 14px; }
+  .past { opacity: .55; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .photo { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .photo .img { aspect-ratio: 4/3; background: #eef0f4 center/cover no-repeat; display: flex; align-items: center; justify-content: center; color: var(--hint); font-size: 12px; text-align: center; }
+  .photo .body { padding: 10px; }
+  .photo input { padding: 6px 8px; font-size: 13px; margin-bottom: 6px; }
+  .photo .row { justify-content: space-between; }
+  .drop { border: 2px dashed var(--border); border-radius: var(--radius); padding: 18px; text-align: center; color: var(--muted); background: var(--gold-pale); }
+  .drop img { max-width: 100%; max-height: 220px; border-radius: 8px; display: block; margin: 0 auto 10px; }
+  .hint { font-size: 13px; color: var(--hint); margin-top: 6px; }
+  .note { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 6px; font-size: 14px; margin-bottom: 16px; }
+  #login { max-width: 400px; margin: 40px auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="/images/logo-nav.png" alt="">
+  <h1>Committee editor</h1>
+  <span class="who" id="who"></span>
+  <button class="small" id="signOut" hidden>Sign out</button>
+</header>
+
+<main>
+  <!-- ── Sign in ─────────────────────────────────────────── -->
+  <form class="card" id="login">
+    <h2>Sign in</h2>
+    <p class="lead">For Woking Speakers Club committee members. Use the name and passcode you were given.</p>
+    <label for="name">Your name</label>
+    <input id="name" autocomplete="username" required>
+    <label for="passcode">Passcode</label>
+    <input id="passcode" type="password" autocomplete="current-password" required>
+    <div class="actions">
+      <button class="primary" type="submit">Sign in</button>
+      <span class="status" id="loginStatus" role="status"></span>
+    </div>
+  </form>
+
+  <!-- ── Editor ──────────────────────────────────────────── -->
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="meetings" aria-selected="true">Meetings</button>
+      <button role="tab" data-tab="events" aria-selected="false">Special events</button>
+      <button role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
+    </div>
+
+    <!-- Meetings -->
+    <section class="card" data-panel="meetings">
+      <h2>Upcoming meetings</h2>
+      <p class="lead">Untick a meeting to cancel it. Cancelled meetings come off the website's "next meeting" banner and dates list. The reason is just a note for the committee.</p>
+      <div id="meetingList"></div>
+      <div class="actions">
+        <button class="primary" id="saveMeetings">Save meetings</button>
+        <span class="status" id="meetingsStatus" role="status"></span>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section data-panel="events" hidden>
+      <div class="card">
+        <h2>Special events</h2>
+        <p class="lead">An open house, contest night or social. The soonest upcoming event is promoted at the top of the homepage and in the banner. Each one disappears by itself the day after.</p>
+        <div id="eventList"></div>
+        <button id="newEvent">+ Add an event</button>
+      </div>
+
+      <form class="card" id="eventForm" hidden>
+        <h2 id="eventFormTitle">New event</h2>
+        <div class="grid2">
+          <div><label for="evDate">Date</label><input id="evDate" type="date" required></div>
+          <div><label for="evTime">Start time <span class="opt">(blank = usual meeting time)</span></label><input id="evTime" placeholder="e.g. 7:15 pm"></div>
+        </div>
+        <label for="evTitle">Title</label>
+        <input id="evTitle" maxlength="80" required placeholder="e.g. Open House">
+        <label for="evBlurb">Description <span class="opt">(optional)</span></label>
+        <textarea id="evBlurb" maxlength="400" placeholder="A sentence or two about what's happening"></textarea>
+        <div class="grid2">
+          <div><label for="evCtaText">Button label <span class="opt">(optional)</span></label><input id="evCtaText" maxlength="40" placeholder="Tell us you’re coming"></div>
+          <div><label for="evCtaLink">Button goes to <span class="opt">(optional)</span></label><input id="evCtaLink" placeholder="#contact (the enquiry form)"></div>
+        </div>
+        <p class="hint">Leave the button link blank to open the website's enquiry form, or paste a full https:// link (e.g. an Eventbrite page).</p>
+        <div class="actions">
+          <button class="primary" type="submit">Save event</button>
+          <button type="button" id="cancelEvent">Cancel</button>
+          <span class="status" id="eventsStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Gallery -->
+    <section data-panel="gallery" hidden>
+      <form class="card" id="photoForm">
+        <h2>Add a photo</h2>
+        <p class="lead">Photos appear in the "Club in action" carousel on the homepage. Landscape photos look best. They're resized automatically, so any size from your phone is fine.</p>
+        <div class="drop" id="drop">
+          <img id="preview" alt="" hidden>
+          <input type="file" id="photoFile" accept="image/*">
+        </div>
+        <div class="grid2">
+          <div><label for="photoDesc">Caption <span class="opt">(optional)</span></label><input id="photoDesc" maxlength="160" placeholder="e.g. Club social"></div>
+          <div><label for="photoDate">Date taken <span class="opt">(optional)</span></label><input id="photoDate" type="date"></div>
+        </div>
+        <label class="row" style="font-weight:400"><input type="checkbox" id="photoFirst" checked style="width:auto"> Show it first in the carousel</label>
+        <div class="actions">
+          <button class="primary" type="submit" id="uploadBtn">Upload photo</button>
+          <span class="status" id="uploadStatus" role="status"></span>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Photos on the site</h2>
+        <p class="lead">Edit captions, change the order, or remove photos, then save.</p>
+        <div class="photos" id="photoList"></div>
+        <div class="actions">
+          <button class="primary" id="savePhotos">Save gallery</button>
+          <span class="status" id="photosStatus" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const API = '/api/admin';
+  let creds = null;      // { name, passcode } — kept for this tab only
+  let state = null;      // what the server last told us
+  let draftPhotos = [];  // gallery being edited
+  let editingEvent = -1; // index in state.events, -1 = new
+
+  // ── storage (this tab only; harmless if unavailable) ──────
+  const store = {
+    get() { try { return JSON.parse(sessionStorage.getItem('wscAdmin') || 'null'); } catch { return null; } },
+    set(v) { try { v ? sessionStorage.setItem('wscAdmin', JSON.stringify(v)) : sessionStorage.removeItem('wscAdmin'); } catch {} },
+  };
+
+  async function call(payload) {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...creds, ...payload }),
+    });
+    const data = await res.json().catch(() => ({ error: 'Unexpected reply from the server.' }));
+    if (res.status === 401) { signOut(); throw new Error(data.error); }
+    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+    return data;
+  }
+
+  function setStatus(el, msg, kind) {
+    el.textContent = msg || '';
+    el.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  const SAVED = 'Saved. The website updates in about a minute.';
+
+  // ── dates ─────────────────────────────────────────────────
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+  const nice = s => parseIso(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+
+  function scheduledMeetings(count) {
+    const { day, weeks } = state.meeting;
+    const out = [], now = today();
+    const d = new Date(now.getFullYear(), now.getMonth(), 1);
+    for (let g = 0; out.length < count && g < 36; g++) {
+      const first = new Date(d.getFullYear(), d.getMonth(), 1);
+      const firstOcc = 1 + (day - first.getDay() + 7) % 7;
+      weeks.forEach(w => {
+        const td = new Date(d.getFullYear(), d.getMonth(), firstOcc + (w - 1) * 7);
+        if (td.getMonth() === d.getMonth() && td >= now && out.length < count) out.push(iso(td));
+      });
+      d.setMonth(d.getMonth() + 1);
+    }
+    return out;
+  }
+
+  // ── sign in / out ─────────────────────────────────────────
+  async function signIn(c) {
+    creds = c;
+    const data = await call({ action: 'load' });
+    store.set(creds);
+    state = data.state;
+    $('who').textContent = 'Signed in as ' + data.user;
+    $('login').hidden = true; $('app').hidden = false; $('signOut').hidden = false;
+    renderAll();
+  }
+  function signOut() {
+    creds = null; state = null; store.set(null);
+    $('login').hidden = false; $('app').hidden = true; $('signOut').hidden = true; $('who').textContent = '';
+    $('passcode').value = '';
+  }
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    setStatus($('loginStatus'), 'Checking…');
+    try { await signIn({ name: $('name').value.trim(), passcode: $('passcode').value }); setStatus($('loginStatus'), ''); }
+    catch (err) { setStatus($('loginStatus'), err.message, 'err'); }
+  });
+  $('signOut').addEventListener('click', signOut);
+
+  // ── tabs ──────────────────────────────────────────────────
+  document.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+  }));
+
+  function renderAll() { renderMeetings(); renderEvents(); draftPhotos = state.photos.map(p => ({ ...p })); renderPhotos(); }
+
+  // ── meetings ──────────────────────────────────────────────
+  function renderMeetings() {
+    const cancelled = new Map(state.cancelled.map(c => [c.date, c.reason]));
+    const dates = scheduledMeetings(14);
+    // Also list any future cancelled date that isn't on the normal schedule.
+    state.cancelled.forEach(c => { if (parseIso(c.date) >= today() && !dates.includes(c.date)) dates.push(c.date); });
+    dates.sort();
+    $('meetingList').innerHTML = '';
+    dates.forEach(date => {
+      const off = cancelled.has(date);
+      const row = document.createElement('div');
+      row.className = 'meeting' + (off ? ' off' : '');
+      row.dataset.date = date;
+      row.innerHTML = `
+        <input type="checkbox" ${off ? '' : 'checked'} aria-label="Meeting on ${nice(date)} goes ahead" style="width:22px;height:22px;flex:none">
+        <span class="d">${nice(date)}</span>
+        <span class="tag">${off ? 'Cancelled' : 'On'}</span>
+        <input class="reason" placeholder="Reason (e.g. Christmas)" maxlength="60" ${off ? '' : 'hidden'}>`;
+      row.querySelector('.reason').value = cancelled.get(date) || '';
+      row.querySelector('input[type=checkbox]').addEventListener('change', e => {
+        const isOff = !e.target.checked;
+        row.classList.toggle('off', isOff);
+        row.querySelector('.tag').textContent = isOff ? 'Cancelled' : 'On';
+        row.querySelector('.reason').hidden = !isOff;
+        setStatus($('meetingsStatus'), 'Unsaved changes');
+      });
+      $('meetingList').appendChild(row);
+    });
+  }
+  $('saveMeetings').addEventListener('click', async () => {
+    const shown = new Set([...document.querySelectorAll('.meeting')].map(r => r.dataset.date));
+    // Keep past cancellations and anything not shown, as they were.
+    const list = state.cancelled.filter(c => !shown.has(c.date));
+    document.querySelectorAll('.meeting.off').forEach(r => list.push({ date: r.dataset.date, reason: r.querySelector('.reason').value }));
+    await save('cancelled', { cancelled: list }, $('saveMeetings'), $('meetingsStatus'), renderMeetings);
+  });
+
+  // ── events ────────────────────────────────────────────────
+  function renderEvents() {
+    const list = $('eventList');
+    list.innerHTML = '';
+    const upcoming = state.events.map((e, i) => ({ e, i })).filter(x => parseIso(x.e.date) >= today());
+    if (!upcoming.length) list.innerHTML = '<p class="hint" style="margin:0 0 14px">No upcoming events.</p>';
+    upcoming.forEach(({ e, i }, n) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <div class="top"><span class="title"></span>${n === 0 ? '<span class="meta">Showing on the site</span>' : ''}</div>
+        <div class="meta"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="small" data-edit>Edit</button>
+          <button class="small danger" data-del>Delete</button>
+        </div>`;
+      div.querySelector('.title').textContent = e.title;
+      div.querySelectorAll('.meta')[n === 0 ? 1 : 0].textContent = nice(e.date) + ' · ' + (e.time || state.meeting.time);
+      div.querySelector('[data-edit]').onclick = () => openEvent(i);
+      div.querySelector('[data-del]').onclick = async () => {
+        if (!window.confirm(`Delete "${e.title}"?`)) return;
+        const events = state.events.filter((_, j) => j !== i);
+        await save('events', { events: pruneEvents(events) }, div.querySelector('[data-del]'), $('eventsStatus'), renderEvents);
+      };
+      list.appendChild(div);
+    });
+  }
+  // Drop events that have already happened when saving.
+  const pruneEvents = list => list.filter(e => parseIso(e.date) >= today());
+
+  function openEvent(i) {
+    editingEvent = i;
+    const e = i >= 0 ? state.events[i] : { date: '', title: '', time: '', blurb: '', ctaText: '', ctaLink: '' };
+    $('eventFormTitle').textContent = i >= 0 ? 'Edit event' : 'New event';
+    $('evDate').value = e.date; $('evTime').value = e.time; $('evTitle').value = e.title;
+    $('evBlurb').value = e.blurb; $('evCtaText').value = e.ctaText;
+    $('evCtaLink').value = e.ctaLink === '#contact' ? '' : e.ctaLink;
+    $('evDate').min = iso(today());
+    setStatus($('eventsStatus'), '');
+    $('eventForm').hidden = false;
+    $('eventForm').scrollIntoView({ behavior: 'smooth' });
+    $('evDate').focus();
+  }
+  $('newEvent').onclick = () => openEvent(-1);
+  $('cancelEvent').onclick = () => { $('eventForm').hidden = true; };
+  $('eventForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const time = $('evTime').value.trim().toLowerCase().replace(/\s*(am|pm)$/, ' $1');
+    const e = {
+      date: $('evDate').value, title: $('evTitle').value.trim(), time,
+      blurb: $('evBlurb').value.trim(),
+      ctaText: $('evCtaText').value.trim() || 'Tell us you’re coming',
+      ctaLink: $('evCtaLink').value.trim() || '#contact',
+    };
+    if (time && !/^\d{1,2}:\d{2} (am|pm)$/.test(time)) { setStatus($('eventsStatus'), 'Write the time like 7:15 pm', 'err'); return; }
+    const events = state.events.slice();
+    if (editingEvent >= 0) events[editingEvent] = e; else events.push(e);
+    const ok = await save('events', { events: pruneEvents(events) }, ev.submitter, $('eventsStatus'), renderEvents);
+    if (ok) $('eventForm').hidden = true;
+  });
+
+  // ── gallery ───────────────────────────────────────────────
+  function renderPhotos() {
+    const list = $('photoList');
+    list.innerHTML = '';
+    if (!draftPhotos.length) list.innerHTML = '<p class="hint">No photos yet.</p>';
+    draftPhotos.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'photo';
+      card.innerHTML = `
+        <div class="img">${p.local ? '' : 'Not live yet'}</div>
+        <div class="body">
+          <input class="desc" placeholder="Caption" maxlength="160" aria-label="Caption">
+          <input class="date" type="date" aria-label="Date taken">
+          <div class="row">
+            <span>
+              <button class="small" data-up ${i === 0 ? 'disabled' : ''} aria-label="Move earlier">←</button>
+              <button class="small" data-down ${i === draftPhotos.length - 1 ? 'disabled' : ''} aria-label="Move later">→</button>
+            </span>
+            <button class="small danger" data-del>Remove</button>
+          </div>
+        </div>`;
+      const img = card.querySelector('.img');
+      const src = p.local || ('/images/' + p.file + '?v=' + Date.now().toString(36).slice(0, 5));
+      const probe = new Image();
+      probe.onload = () => { img.style.backgroundImage = `url("${src}")`; img.textContent = ''; };
+      probe.src = src;
+      card.querySelector('.desc').value = p.desc;
+      card.querySelector('.date').value = p.date;
+      card.querySelector('.desc').oninput = e => { p.desc = e.target.value; dirty(); };
+      card.querySelector('.date').oninput = e => { p.date = e.target.value; dirty(); };
+      card.querySelector('[data-up]').onclick = () => { move(i, -1); };
+      card.querySelector('[data-down]').onclick = () => { move(i, 1); };
+      card.querySelector('[data-del]').onclick = () => {
+        if (!window.confirm('Remove this photo from the website?')) return;
+        draftPhotos.splice(i, 1); renderPhotos(); dirty();
+      };
+      list.appendChild(card);
+    });
+  }
+  const dirty = () => setStatus($('photosStatus'), 'Unsaved changes');
+  function move(i, by) {
+    const [p] = draftPhotos.splice(i, 1);
+    draftPhotos.splice(i + by, 0, p);
+    renderPhotos(); dirty();
+  }
+  const cleanPhotos = () => draftPhotos.map(({ file, date, desc }) => ({ file, date, desc }));
+  $('savePhotos').addEventListener('click', async () => {
+    await save('photos', { photos: cleanPhotos() }, $('savePhotos'), $('photosStatus'), () => {
+      draftPhotos = state.photos.map(p => ({ ...p })); renderPhotos();
+    });
+  });
+
+  // Resize in the browser so phone photos upload quickly.
+  async function resizeImage(file) {
+    const MAX = 1200;
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('That file could not be read as a photo.')); im.src = URL.createObjectURL(file); }); }
+    const scale = Math.min(1, MAX / bmp.width);
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const toBlob = (type, q) => new Promise(r => c.toBlob(r, type, q));
+    let blob = await toBlob('image/webp', 0.82), ext = 'webp';
+    if (!blob || blob.type !== 'image/webp') { blob = await toBlob('image/jpeg', 0.85); ext = 'jpg'; }
+    const dataUrl = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+    return { ext, dataUrl, base64: dataUrl.split(',')[1] };
+  }
+
+  let pending = null;
+  $('photoFile').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    pending = null; $('preview').hidden = true;
+    if (!f) return;
+    setStatus($('uploadStatus'), 'Preparing photo…');
+    try {
+      pending = await resizeImage(f);
+      $('preview').src = pending.dataUrl; $('preview').hidden = false;
+      if (!$('photoDate').value && f.lastModified) $('photoDate').value = iso(new Date(f.lastModified));
+      setStatus($('uploadStatus'), '');
+    } catch (err) { setStatus($('uploadStatus'), err.message, 'err'); }
+  });
+  $('photoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!pending) { setStatus($('uploadStatus'), 'Choose a photo first.', 'err'); return; }
+    const now = new Date();
+    const file = `gallery-${iso(now).replace(/-/g, '')}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.${pending.ext}`;
+    const entry = { file, date: $('photoDate').value, desc: $('photoDesc').value.trim() };
+    // Build on the saved gallery, not unsaved edits below, so nothing is saved by surprise.
+    const photos = state.photos.map(({ file, date, desc }) => ({ file, date, desc }));
+    $('photoFirst').checked ? photos.unshift(entry) : photos.push(entry);
+    const local = pending.dataUrl;
+    const ok = await save('photos', { photos, upload: { file, base64: pending.base64 } }, $('uploadBtn'), $('uploadStatus'), () => {
+      draftPhotos = state.photos.map(p => ({ ...p, local: p.file === file ? local : undefined })); renderPhotos();
+    });
+    if (ok) {
+      pending = null; $('photoFile').value = ''; $('preview').hidden = true;
+      $('photoDesc').value = ''; $('photoDate').value = '';
+    }
+  });
+
+  // ── shared save ───────────────────────────────────────────
+  async function save(section, payload, btn, statusEl, rerender) {
+    if (btn) btn.disabled = true;
+    setStatus(statusEl, 'Saving…');
+    try {
+      const data = await call({ action: 'save', section, ...payload });
+      state = data.state;
+      rerender();
+      setStatus(statusEl, data.unchanged ? 'No changes to save.' : SAVED, 'ok');
+      return true;
+    } catch (err) {
+      setStatus(statusEl, err.message, 'err');
+      return false;
+    } finally { if (btn) btn.disabled = false; }
+  }
+
+  // Resume a session in this tab.
+  const saved = store.get();
+  if (saved) { $('name').value = saved.name; signIn(saved).catch(() => signOut()); }
+})();
+</script>
+</body>
+</html>

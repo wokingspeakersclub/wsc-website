@@ -1,0 +1,13 @@
+# Netlify settings. The site itself has no build step: the files in
+# this folder are published as they are. The only extra is the
+# committee editor's server code in netlify/functions (see admin.mjs).
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Keep the committee editor out of search engines and other sites' frames.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

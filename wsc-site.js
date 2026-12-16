@@ -92,19 +92,24 @@
   //    Once the day is over it hides itself, so nothing goes stale.
   // ═══════════════════════════════════════════════════════════════
   const eventInfo = (() => {
-    const ev = CFG.specialEvent;
-    if (!ev || !ev.date) return null;
-
-    // Parse as a local date (not UTC) so the day never shifts by a timezone.
-    const [y, m, d] = String(ev.date).split('-').map(Number);
-    if (!y || !m || !d) return null;
-    const when = new Date(y, m - 1, d);
-    if (isNaN(when.getTime())) return null;
-
-    // Still show it all day on the day itself; hide from the next day on.
+    // Several events can be queued in CFG.specialEvents; the soonest one
+    // that hasn't passed is shown. (The older single CFG.specialEvent is
+    // still honoured so an old config keeps working.)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (when < today) return null;
+    const candidates = [...(CFG.specialEvents || []), CFG.specialEvent]
+      .filter(e => e && e.date)
+      .map(e => {
+        // Parse as a local date (not UTC) so the day never shifts by a timezone.
+        const [y, m, d] = String(e.date).split('-').map(Number);
+        const when = (y && m && d) ? new Date(y, m - 1, d) : new Date(NaN);
+        return { ev: e, when };
+      })
+      // Still show it all day on the day itself; hide from the next day on.
+      .filter(x => !isNaN(x.when.getTime()) && x.when >= today)
+      .sort((a, b) => a.when - b.when);
+    if (!candidates.length) return null;
+    const { ev, when } = candidates[0];
 
     const { str, diff } = formatDate(when);
     return {

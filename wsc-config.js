@@ -24,6 +24,7 @@ window.WSC_CONFIG = {
   meetingEndTime: '9:45 pm',
 
   // ----- CANCELLED MEETINGS ----------------------------------
+  // Easiest way to edit: the committee editor at /admin.
   // Add dates here to skip them. Format: 'YYYY-MM-DD'
   // Example: '2026-08-13',  // Summer break
   // To reinstate, delete the line or add // in front of it.
@@ -105,24 +106,25 @@ window.WSC_CONFIG = {
   // Set to false to hide the banner entirely
   showBanner: true,
 
-  // ----- SPECIAL EVENT (open house, contest night, etc.) -----
-  // Promotes a one-off event across the site: the top banner switches
-  // to it, and a highlighted panel appears near the top of the page.
+  // ----- SPECIAL EVENTS (open house, contest night, etc.) ----
+  // Easiest way to edit: the committee editor at /admin.
   //
-  // TO ANNOUNCE AN EVENT:  fill in the date and title below.
-  // TO TURN IT OFF:        set the date back to '' (empty quotes).
-  // You do NOT need to remove it after the event — it disappears by
-  // itself the day after, so nothing stale is ever left showing.
-  specialEvent: {
-    date:    '',                  // 'YYYY-MM-DD' — leave blank for no event
-    title:   'open house',        // shown big on the panel and in the banner
-    time:    '',                  // e.g. '7:15 pm' — blank uses the usual meeting time
-    blurb:   'Woking Speakers Club Members compete for the best title of best humorous speech and best table topics speaker',
-    ctaText: 'Tell us you’re coming',
-    ctaLink: '#contact',          // '#contact' opens the enquiry form
-  },
+  // Promotes one-off events across the site: the top banner switches
+  // to the soonest upcoming event, and a highlighted panel appears near
+  // the top of the page. You can list several; only the next one shows.
+  // Past events disappear by themselves the day after, so nothing stale
+  // is ever left showing.
+  //
+  // Each event:  date 'YYYY-MM-DD' and title are required. time (e.g.
+  // '7:15 pm') is optional and defaults to the usual meeting time.
+  // blurb, ctaText (button label) and ctaLink are optional; '#contact'
+  // opens the enquiry form.
+  specialEvents: [
+  ],
 
   // ----- CLUB ACTIVITY GALLERY --------------------------------
+  // Easiest way to edit: the committee editor at /admin (it uploads,
+  // resizes and captions photos for you). Or by hand:
   // Shown as a scrolling carousel on the homepage ("Club in action").
   // To add a photo:
   //   1. Upload the image file to the "images" folder in GitHub.
