@@ -29,7 +29,7 @@ window.WSC_CONFIG = {
   // To reinstate, delete the line or add // in front of it.
   cancelledDates: [
     // '2026-08-13',   // Summer break
-    // '2026-12-24',   // Christmas
+    '2026-12-24',   // Christmas
   ],
 
   // ----- VENUE -----------------------------------------------
